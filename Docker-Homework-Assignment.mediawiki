@@ -59,15 +59,4 @@ Time estimated: 1 h; taken: 40 m; date started: 2026-01-08; date completed: 2026
 
 {{Vspace}}
 
-----
-
-== Notes and References ==
-<references />
-
-{{Vspace}}
-
-[[Category:BCB420-20261_Journal]]
-
-----
-
 {{CC-BY}}
