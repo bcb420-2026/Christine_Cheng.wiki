@@ -1,0 +1,75 @@
+<div class="b1">
+Docker Homework Assignment (1.9)
+</div>
+
+{{Vspace}}
+
+__TOC__
+
+{{Vspace}}
+
+== Create a Custom Docker Image for RNA-seq Analysis ==
+
+;Objective
+: Build a custom Docker image based on the course base image (`risserlin/bcb420-base-image:winter2026`), install additional R/Bioconductor libraries (DESeq2, pheatmap, enrichplot), create a container from the image, and use it to run a basic R Notebook that generates random gene expression data and computes fold changes.
+
+<div class="time-estimate">
+Time estimated: 3 h; taken: 4 h; date started: 2026-01-08; date completed: 2026-01-09
+</div>
+
+=== Progress ===
+
+;Dockerfile creation
+: Created a Dockerfile based on the course base image. Initially encountered an error because the Dockerfile was accidentally saved as `Dockerfile.txt` by Notepad. This prevented Docker from locating the file. The issue was resolved by manually removing the `.txt` extension so the file was named exactly `Dockerfile`.
+
+;Base image issues and resolution
+: Encountered multiple errors when attempting to build the image:
+:* `bcb420-base-image:latest` could not be found or accessed.
+:* `risserlin/bcb420-base-image:latest` also failed with a “not found” error.
+: After reviewing course instructions and error messages, determined that the base image must be specified **exactly** as:
+: `risserlin/bcb420-base-image:winter2026`
+: Using this tag resolved the authentication and metadata resolution issues.
+
+;Installing required R packages
+: Added commands to the Dockerfile to install the required libraries:
+:* DESeq2
+:* pheatmap
+:* enrichplot
+: These packages were installed via Bioconductor within the Docker build process so they are available immediately when running the container.
+
+;Building the Docker image
+: Successfully built the Docker image using `docker build` after correcting the Dockerfile name and base image reference. Verified that the image built without errors once the correct base image tag was used.
+
+;Creating and running a container
+: Created a container from the custom Docker image and launched an R environment inside it. Confirmed that DESeq2, pheatmap, and enrichplot could all be loaded successfully.
+
+;R Notebook: data generation and fold change calculation
+: Created a basic R Notebook inside the container that:
+:* Generated a 5 × 10 matrix of random integers.
+:* Assigned column names: `cond1–cond5` and `ctrl1–ctrl5`.
+:* Assigned row names: `gene1`, `gene2`, `gene3`, etc.
+:* Computed fold change for each gene by comparing the mean expression of the condition samples to the control samples.
+
+{{Vspace}}
+
+=== Conclusion and outlook ===
+
+* Building a custom Docker image highlighted the importance of exact file naming and correct base image tags.
+* The most time-consuming issues were related to Dockerfile naming conventions and image authorization errors rather than R code.
+* Successfully demonstrated that a containerized environment can reproducibly generate and analyze gene-level data.
+* Next steps: extend the notebook to use DESeq2 for differential expression analysis and visualize results using pheatmap and enrichplot.
+
+{{Vspace}}
+
+----
+
+== Notes and References ==
+<references />
+
+{{Vspace}}
+
+[[Category:BCH441-2019_Journal]]
+
+----
+
+{{CC-BY}}
