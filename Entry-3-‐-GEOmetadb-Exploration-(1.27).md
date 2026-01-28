@@ -8,7 +8,7 @@ Numerous fails while trying to download the .sqlite file:
 
 Solution:
 - removing previous partially downloaded (no corrupt) files:
-`> unlink("GEOmetadb.sqlite.gz")`
-`> unlink("GEOmetadb.sqlite")`
+`unlink("GEOmetadb.sqlite.gz")`
+`unlink("GEOmetadb.sqlite")`
 - prolonging download timeout option to ensure download is completed:
-`> options(timeout = 600)  # 10 minutes`
+`options(timeout = 600)  # 10 minutes`
