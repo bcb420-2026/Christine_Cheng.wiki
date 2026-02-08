@@ -8,7 +8,7 @@
 : [https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE255467 GSE255467]: Mitochondrial components transferred by MSC-derived exosomes promoted bone regeneration under high salt microenvironment via DRP1/Wnt signaling
 
 <div class="toccolours mw-collapsible mw-collapsed" style="width:800px">
-Initially explored GEO datasets with the following code, making use of the GeoMetaDB package
+Initially explored GEO datasets with the following code, making use of the GeoMetaDB package:
 <div class="mw-collapsible-content">
 
 ```r
@@ -70,4 +70,4 @@ dim(sample_counts) # [1] 2047    2
 ```
 </div>
 </div>
-:from the query results, I went through datasets and associated publications one-by-one until I found one that met all the necessary requirements and also had an interesting biological context.
+:From the query results, I went through datasets and associated publications one-by-one until I found one that met all the necessary requirements and also had an interesting biological context.
