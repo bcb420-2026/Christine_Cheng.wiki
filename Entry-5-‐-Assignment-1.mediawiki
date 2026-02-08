@@ -4,6 +4,8 @@ __TOC__
 
 =Data Cleaning and HUGO symbol mapping=
 ==1) Downloading the data==
+Despite a <code>SummarizedExperiment</code> objecting being created as a result of downloading the dataset using <code>GEOquery::getRNASeqData("GSE166605")</code>, I was having difficulty accessing any of the components of the data (e.g., counts matrix, metadata). Turns out <code>SummarizedExperiment</code> isn't automatically loaded (even if a different package/function creates an object of that class).
+:tldr FIX: load <code>library(SummarizedExperiment)</code> first
 
 ==2) Exploratory Statistics==
 
