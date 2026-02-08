@@ -63,5 +63,3 @@ dim(sample_counts) # [1] 2047    2
 
 </div>
 </div>
-
-:after
