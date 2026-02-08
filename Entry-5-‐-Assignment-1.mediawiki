@@ -1,0 +1,16 @@
+__TOC__
+=Data Set Selection=
+[https://github.com/bcb420-2026/Christine_Cheng/wiki/Entry-4-%E2%80%90-Dataset-Selection-(2.3) Data selection journal entry]
+
+=Data Cleaning and HUGO symbol mapping=
+==1) Downloading the data==
+
+==2) Exploratory Statistics==
+
+==3) HUGO gene symbol mapping==
+
+==4) Data cleaning==
+
+=Data Normalization=
+
+=Differential Gene Expression=
