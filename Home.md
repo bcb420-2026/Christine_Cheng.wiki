@@ -4,6 +4,7 @@ Welcome to Christine Cheng's wiki!
 
 # Journal Entry Links
 [All Journal Entries Corresponding to In-Class Exercises](https://github.com/bcb420-2026/Christine_Cheng/wiki/In%E2%80%90class-Exercises)
+* [Rendered Notebook of Exercises](https://bcb420-2026.github.io/Christine_Cheng/)
 
 [Entry 1 - Docker Set-Up (1.9)](https://github.com/bcb420-2026/Christine_Cheng/wiki/Entry-1-%E2%80%90-Docker-Set%E2%80%90Up)
 
