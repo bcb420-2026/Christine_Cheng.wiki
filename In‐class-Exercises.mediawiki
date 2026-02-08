@@ -1,6 +1,8 @@
-# RMarkdown Tutorial (1.27.26)
+__TOC__
 
-# ID Mapping (1.27.26)
+=RMarkdown Tutorial (1.27.26)=
 
-# Normalization (2.3.26)
+=ID Mapping (1.27.26)=
+
+=Normalization (2.3.26)=
 
