@@ -1,0 +1,67 @@
+;Things I considered:
+* RNA-seq data 
+* human samples 
+* recent (within the last 5 years) 
+* has at least 6 samples (preferably 3 for each of treatment and control)
+
+;Initial selection:
+: [https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE255467 GSE255467]: Mitochondrial components transferred by MSC-derived exosomes promoted bone regeneration under high salt microenvironment via DRP1/Wnt signaling
+
+<div class="toccolours mw-collapsible mw-collapsed" style="width:800px">
+Initially explored GEO datasets with the following code, making use of the GeoMetaDB package
+<div class="mw-collapsible-content">
+
+<source lang="R">
+
+</source>
+* However, I didn't realize you could check for the number of samples in the dataset directly from the GEO series website -- this dataset only had 4 samples: 2 for each of control and high salt conditions
+
+;Reselection:
+: [https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE166605 GSE166605]: RNA-sequencing analysis of effect of miR-155 overexpression in human CD14+ monocytes
+
+<div class="toccolours mw-collapsible mw-collapsed" style="width:800px">
+This dataset was also found amongst query results using GEOMetaDB. However, there were slightly different requirements that I included in the query.
+<div class="mw-collapsible-content">
+
+<pre style="background-color: #1e1e1e; color: #d4d4d4; padding: 1.5em; border-radius: 8px; line-height: 1.5; overflow-x: auto; font-family: 'Courier New', Courier, monospace;">
+<code class="language-r">
+sql_series &lt;- paste(
+  "SELECT DISTINCT",
+  "  gse.gse,",
+  "  gse.title,",
+  "  gse.submission_date",
+  "FROM gse",
+  "JOIN gse_gpl ON gse_gpl.gse = gse.gse",
+  "JOIN gpl ON gse_gpl.gpl = gpl.gpl",
+  "WHERE",
+  "  gse.submission_date &gt;= '2021-02-08' AND",
+  "  gpl.organism LIKE '%Homo sapiens%' AND",
+  "  gpl.technology = 'high-throughput sequencing'",
+  sep = " "
+)
+
+series_rs &lt;- dbGetQuery(con, sql_series)
+dim(series_rs) # [1] 4510    3
+
+sql_sample_counts &lt;- "
+  SELECT
+    series_id AS gse,
+    COUNT(*) AS n_samples
+  FROM gsm
+  GROUP BY series_id
+  HAVING COUNT(*) &gt;= 6
+"
+
+sample_counts &lt;- dbGetQuery(con, sql_sample_counts)
+
+sample_counts &lt;- sample_counts |&gt;
+  subset(gse %in% series_rs$gse)
+
+dim(sample_counts) # [1] 2047    2
+</code>
+</pre>
+
+</div>
+</div>
+
+:after
