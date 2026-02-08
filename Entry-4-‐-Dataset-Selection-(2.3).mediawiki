@@ -11,9 +11,19 @@
 Initially explored GEO datasets with the following code, making use of the GeoMetaDB package
 <div class="mw-collapsible-content">
 
-<source lang="R">
-
-</source>
+```r
+sql <- paste(
+  "SELECT DISTINCT gse.title, gse.gse, gpl.title, gse.submission_date",
+  "FROM gse JOIN gse_gpl ON gse_gpl.gse = gse.gse",
+  "JOIN gpl ON gse_gpl.gpl = gpl.gpl",
+  "WHERE gse.submission_date > '2022-01-01' AND",
+  "gpl.organism LIKE '%Homo sapiens%' AND",
+  "gpl.technology LIKE '%high-throughput seq%'",
+  "ORDER BY gse.submission_date DESC"
+)
+rs <- dbGetQuery(con, sql)
+dim(rs) # [1] 3202    4
+```
 * However, I didn't realize you could check for the number of samples in the dataset directly from the GEO series website -- this dataset only had 4 samples: 2 for each of control and high salt conditions
 
 ;Reselection:
@@ -23,9 +33,8 @@ Initially explored GEO datasets with the following code, making use of the GeoMe
 This dataset was also found amongst query results using GEOMetaDB. However, there were slightly different requirements that I included in the query.
 <div class="mw-collapsible-content">
 
-<pre style="background-color: #1e1e1e; color: #d4d4d4; padding: 1.5em; border-radius: 8px; line-height: 1.5; overflow-x: auto; font-family: 'Courier New', Courier, monospace;">
-<code class="language-r">
-sql_series &lt;- paste(
+```r
+sql_series <- paste(
   "SELECT DISTINCT",
   "  gse.gse,",
   "  gse.title,",
@@ -34,32 +43,31 @@ sql_series &lt;- paste(
   "JOIN gse_gpl ON gse_gpl.gse = gse.gse",
   "JOIN gpl ON gse_gpl.gpl = gpl.gpl",
   "WHERE",
-  "  gse.submission_date &gt;= '2021-02-08' AND",
+  "  gse.submission_date >= '2021-02-08' AND",
   "  gpl.organism LIKE '%Homo sapiens%' AND",
   "  gpl.technology = 'high-throughput sequencing'",
   sep = " "
 )
 
-series_rs &lt;- dbGetQuery(con, sql_series)
+series_rs <- dbGetQuery(con, sql_series)
 dim(series_rs) # [1] 4510    3
 
-sql_sample_counts &lt;- "
+sql_sample_counts <- "
   SELECT
     series_id AS gse,
     COUNT(*) AS n_samples
   FROM gsm
   GROUP BY series_id
-  HAVING COUNT(*) &gt;= 6
+  HAVING COUNT(*) >= 6
 "
 
-sample_counts &lt;- dbGetQuery(con, sql_sample_counts)
+sample_counts <- dbGetQuery(con, sql_sample_counts)
 
-sample_counts &lt;- sample_counts |&gt;
+sample_counts <- sample_counts |>
   subset(gse %in% series_rs$gse)
 
 dim(sample_counts) # [1] 2047    2
-</code>
-</pre>
-
+```
 </div>
 </div>
+:from the query results, I went through datasets and associated publications one-by-one until I found one that met all the necessary requirements and also had an interesting biological context.
