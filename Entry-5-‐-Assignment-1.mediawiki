@@ -9,6 +9,10 @@ Despite a <code>SummarizedExperiment</code> objecting being created as a result 
 '''Learning:''' Turns out <code>SummarizedExperiment</code> isn't automatically loaded (even if a different package/function creates an object of that class).
 :tldr FIX: load <code>library(SummarizedExperiment)</code> first
 
+'''About the raw GEO dataset:''' (GSE166605_D1-5_Neg_C_miR_155_RAW_counts.txt.gz)
+* tab-separated .txt file
+* columns left-to-right: Ensemble gene ID, gene name, 10 sample columns
+
 '''Dataset quick facts:''' (from associated publication)
 * Cell line: human CD14+ monocytes
 * Sample: 5 donor mRNA profiles
