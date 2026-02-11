@@ -22,6 +22,87 @@ Despite a <code>SummarizedExperiment</code> objecting being created as a result 
 ==2) Exploratory Statistics==
 
 ==3) HUGO gene symbol mapping==
+'''Connecting to Biomart & building a query:'''
+* finding a human ensemble dataset: 
+```r
+ensembl <- biomaRt::useMart("ensembl")
+knitr::kable(head(biomaRt::listDatasets(ensembl)[grep(biomaRt::listDatasets(ensembl)$dataset, 
+                                                      pattern = "sapiens"),]), format="html")
+```
+<table>
+ <thead>
+  <tr>
+   <th style="text-align:left;">   </th>
+   <th style="text-align:left;"> dataset </th>
+   <th style="text-align:left;"> description </th>
+   <th style="text-align:left;"> version </th>
+  </tr>
+ </thead>
+<tbody>
+  <tr>
+   <td style="text-align:left;"> 80 </td>
+   <td style="text-align:left;"> hsapiens_gene_ensembl </td>
+   <td style="text-align:left;"> Human genes (GRCh38.p14) </td>
+   <td style="text-align:left;"> GRCh38.p14 </td>
+  </tr>
+</tbody>
+</table>
+
+* identifying appropriate filter for query:
+```r
+biomart_human_filters <- biomaRt::listFilters(ensembl)
+knitr::kable(biomart_human_filters[
+    grep(biomart_human_filters$name, pattern="ensembl"),],
+    format="html")
+```
+<table>
+ <thead>
+  <tr>
+   <th style="text-align:left;">   </th>
+   <th style="text-align:left;"> name </th>
+   <th style="text-align:left;"> description </th>
+  </tr>
+ </thead>
+<tbody>
+  <tr>
+   <td style="text-align:left;"> 54 </td>
+   <td style="text-align:left; background-color: yellow;"> ensembl_gene_id </td>
+   <td style="text-align:left;"> Gene stable ID(s) [e.g. ENSG00000000003] </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 55 </td>
+   <td style="text-align:left;"> ensembl_gene_id_version </td>
+   <td style="text-align:left;"> Gene stable ID(s) with version [e.g. ENSG00000000003.17] </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 56 </td>
+   <td style="text-align:left;"> ensembl_transcript_id </td>
+   <td style="text-align:left;"> Transcript stable ID(s) [e.g. ENST00000000233] </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 57 </td>
+   <td style="text-align:left;"> ensembl_transcript_id_version </td>
+   <td style="text-align:left;"> Transcript stable ID(s) with version [e.g. ENST00000000233.10] </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 58 </td>
+   <td style="text-align:left;"> ensembl_peptide_id </td>
+   <td style="text-align:left;"> Protein stable ID(s) [e.g. ENSP00000000233] </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 59 </td>
+   <td style="text-align:left;"> ensembl_peptide_id_version </td>
+   <td style="text-align:left;"> Protein stable ID(s) with version [e.g. ENSP00000000233.5] </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 60 </td>
+   <td style="text-align:left;"> ensembl_exon_id </td>
+   <td style="text-align:left;"> Exon ID(s) [e.g. ENSE00000000001] </td>
+  </tr>
+</tbody>
+</table>
+
+* 
 
 ==4) Data cleaning==
 
