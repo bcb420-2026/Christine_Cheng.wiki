@@ -102,7 +102,7 @@ knitr::kable(biomart_human_filters[
 </tbody>
 </table>
 
-* identifying appropriate attribute for query:
+* identifying appropriate attribute for gene symbol to map gene IDs to in the query:
 ```r
 ensembl <- biomaRt::useMart("ensembl", dataset = "hsapiens_gene_ensembl")
 knitr::kable(biomaRt::searchAttributes(mart = ensembl, 'hgnc'), 
