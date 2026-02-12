@@ -38,10 +38,7 @@ colnames(raw_counts)
 * Sample: 5 donor mRNA profiles
 * Treatment: (overexpressed) miR-155
 
-
-==2) Exploratory Statistics==
-
-==3) HUGO gene symbol mapping==
+==2) HUGO gene symbol mapping==
 '''Connecting to Biomart & building a query:'''
 * finding a human ensemble dataset: 
 ```r
@@ -159,6 +156,17 @@ knitr::kable(biomaRt::searchAttributes(mart = ensembl, 'hgnc'),
 </tbody>
 </table>
 
+'''Checking for duplicate ensembl IDs after removing version numbers:'''
+```r
+length(mapped_counts$ensembl_gene_id) == length(unique(mapped_counts$ensembl_gene_id))
+# [1] FALSE
+length(mapped_counts$ensembl_gene_id)
+# [1] 60603
+length(unique(mapped_counts$ensembl_gene_id))
+# [1] 60558
+```
+
+==3) Exploratory Statistics==
 
 ==4) Data cleaning==
 
