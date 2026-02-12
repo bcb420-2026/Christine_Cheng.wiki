@@ -11,6 +11,7 @@ Despite a <code>SummarizedExperiment</code> objecting being created as a result 
 
 '''Different method to access raw data:''' realized after exploring the data retrieved using <code>GEOquery::getRNASeqData("GSE166605")</code> and reading the package documentation in more detail, that the function packages NCBI's prep-processed counts from author file(s), gene annotations, and meta data into a single R object. Since the assignment requires demonstration of data normalization and gene ID mapping from raw counts, I found <code>GEOquery::getGEOSuppFiles</code> to be more suitable and also assume it would result in closer reproduction of the original author's results.
 
+
 '''About the raw GEO dataset:''' (GSE166605_D1-5_Neg_C_miR_155_RAW_counts.txt.gz)
 * tab-separated .txt file
 * Looking at the file, determined Ensembl IDs were used:
