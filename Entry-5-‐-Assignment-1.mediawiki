@@ -37,6 +37,7 @@ colnames(raw_counts)
 * Cell line: human CD14+ monocytes
 * Sample: 5 donor mRNA profiles
 * Treatment: (overexpressed) miR-155
+* based on GEO accession page, all sample names start with 'D'
 
 ==2) HUGO gene symbol mapping==
 '''Connecting to Biomart & building a query:'''
@@ -165,6 +166,16 @@ length(mapped_counts$ensembl_gene_id)
 length(unique(mapped_counts$ensembl_gene_id))
 # [1] 60558
 ```
+
+```r
+length(unique(mapped_counts$ensembl_gene_id))
+# [1] 60558
+nrow(mapped_counts)
+# [1] 60604
+nrow(mapped_counts) - length(unique(mapped_counts$ensembl_gene_id))
+# [1] 46
+```
+Thus, there are 92 duplicates (46 pairs) after Ensembl id version removal.
 
 ==3) Exploratory Statistics==
 
