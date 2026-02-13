@@ -157,7 +157,8 @@ knitr::kable(biomaRt::searchAttributes(mart = ensembl, 'hgnc'),
 </tbody>
 </table>
 
-=== Ensembl IDs duplication ===
+=== Troubleshooting Ensembl IDs duplication ===
+
 '''Checking for duplicate ensembl IDs after removing version numbers:'''
 ```r
 length(mapped_counts$ensembl_gene_id) == length(unique(mapped_counts$ensembl_gene_id))
