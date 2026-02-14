@@ -245,32 +245,3 @@ rownames(final_counts) <- final_counts$ensembl_gene_id
 final_counts$ensembl_gene_id <- NULL
 final_counts$hgnc_symbol <- NULL
 ```
-
-==== blah
-'''Checking for duplicate ensembl IDs after removing version numbers:'''
-```r
-length(mapped_counts$ensembl_gene_id) == length(unique(mapped_counts$ensembl_gene_id))
-# [1] FALSE
-length(mapped_counts$ensembl_gene_id)
-# [1] 60603
-length(unique(mapped_counts$ensembl_gene_id))
-# [1] 60558
-```
-
-```r
-length(unique(mapped_counts$ensembl_gene_id))
-# [1] 60558
-nrow(mapped_counts)
-# [1] 60604
-nrow(mapped_counts) - length(unique(mapped_counts$ensembl_gene_id))
-# [1] 46
-```
-Thus, there are 92 duplicates (46 pairs) after Ensembl id version removal.
-
-==3) Exploratory Statistics==
-
-==4) Data cleaning==
-
-=Data Normalization=
-
-=Differential Gene Expression=
