@@ -159,6 +159,94 @@ knitr::kable(biomaRt::searchAttributes(mart = ensembl, 'hgnc'),
 
 === Troubleshooting Ensembl IDs duplication ===
 
+'''Attempting to map Ensembl IDs to HGNC IDs:'''
+```r
+mapped_counts <- counts %>%
+  dplyr::left_join(ids_map, by = "ensembl_gene_id") %>%
+  dplyr::select(ensembl_gene_id,hgnc_symbol, everything())
+
+# found  duplicate Ensembl IDs
+duplicates <- mapped_counts %>%
+  dplyr::group_by(ensembl_gene_id) %>%
+  dplyr::filter(n() > 1) %>%
+  dplyr::arrange(ensembl_gene_id)
+
+View(duplicates)
+
+duplicate_summary <- mapped_counts %>%
+  dplyr::count(ensembl_gene_id) %>%
+  dplyr::filter(n > 1)
+
+View(duplicate_summary)
+
+id_conflicts <- mapped_counts %>%
+  dplyr::group_by(ensembl_gene_id, hgnc_symbol) %>%
+  dplyr::filter(n() > 1)
+
+View(id_conflicts)
+
+missing_gene <- setdiff(
+  unique(duplicate_summary$ensembl_gene_id),
+  unique(id_conflicts$ensembl_gene_id)
+)
+
+duplicates[duplicates$ensembl_gene_id == missing_gene, ] # same stripped Ensembl ID mapped to 2 different HGNC symbols!
+
+raw_counts[raw_counts$GeneID == missing_gene, ] # raw counts doesn't have duplicated `missing_gene`!
+
+# after running just:
+# mapped_counts <- counts %>%
+# +   dplyr::left_join(ids_map, by = "ensembl_gene_id")
+# mapped_counts already has the duplicated `missing_gene` -> BioMart mapping must be the issue
+ids_map[ids_map$ensembl_gene_id == missing_gene, ] # confirms that BioMart mapped two different HGNC symbols to the same Ensembl ID
+```
+'''Verifying one-to-one gene ID mapping (after collapsing gene ID map before joining with count matrix):'''
+```r
+duplicates1 <- mapped_counts_fixed %>%
+  dplyr::group_by(ensembl_gene_id) %>%
+  dplyr::filter(n() > 1) %>%
+  dplyr::arrange(ensembl_gene_id)
+
+View(duplicates1)
+
+duplicate_summary1 <- mapped_counts_fixed %>%
+  dplyr::count(ensembl_gene_id) %>%
+  dplyr::filter(n > 1)
+
+View(duplicate_summary1)
+
+id_conflicts1 <- mapped_counts_fixed %>%
+  dplyr::group_by(ensembl_gene_id, hgnc_symbol) %>%
+  dplyr::filter(n() > 1)
+
+View(id_conflicts1)
+
+nrow(duplicates1) == nrow(duplicate_summary1)*2
+nrow(duplicate_summary1)*2 == nrow(id_conflicts1)
+```
+'''Attempting to make clean, non-duplicate Ensembl IDs count matrix row names:'''
+```r
+rownames(final_counts) <- final_counts$ensembl_gene_id # added rownames (succesfully)
+
+# BUT, no matter which method, I can't get the rownames to stay:
+final_counts$ensembl_gene_id <- NULL
+final_counts <- dplyr::select(final_counts, !(ensembl_gene_id))
+final_counts <- final_counts %>% dplyr::select( -ensembl_gene_id)
+
+# SOLUTION:
+final_counts <- mapped_counts_fixed %>%
+  dplyr::group_by(ensembl_gene_id, hgnc_symbol) %>%
+  dplyr::summarise(dplyr::across(tidyr::starts_with("D"), sum)) %>% # results in tibble, that loses (temporary attached) rownames once another operation is applied on it
+  dplyr::ungroup() %>%
+  as.data.frame() # need to convert to standard data.frame here
+
+# THEN, this works
+rownames(final_counts) <- final_counts$ensembl_gene_id
+final_counts$ensembl_gene_id <- NULL
+final_counts$hgnc_symbol <- NULL
+```
+
+==== blah
 '''Checking for duplicate ensembl IDs after removing version numbers:'''
 ```r
 length(mapped_counts$ensembl_gene_id) == length(unique(mapped_counts$ensembl_gene_id))
