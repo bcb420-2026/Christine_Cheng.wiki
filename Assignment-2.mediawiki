@@ -1,8 +1,9 @@
-= Assignment 2: Data Set Pathway and Network Analysis =
+= Dataset Pathway and Network Analysis =
 
 __TOC__
 
 == Objective ==
+Given the ranked gene data that was created in Assignment 1, perform thresholded and non-thresholded pathway analysis. Then, summarize and visualize results using Cytoscape and Enrichment map pipeline.
 
 == Duration ==
 {|
