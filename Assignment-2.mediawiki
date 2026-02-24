@@ -1,0 +1,25 @@
+= Assignment 2: Data Set Pathway and Network Analysis =
+
+__TOC__
+
+== Objective ==
+
+== Duration ==
+{|
+!width="33%"| Date
+!width="33%"| Expected time
+!width="33%"| Actual time
+|-
+| February , 2026
+| h m
+| h m
+|-
+! TOTAL
+! h m
+|}
+
+== Process ==
+
+== Conclusions and Outlook == 
+
+== References ==
