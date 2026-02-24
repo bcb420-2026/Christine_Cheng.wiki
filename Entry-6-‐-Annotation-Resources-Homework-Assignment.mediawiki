@@ -10,7 +10,10 @@ February 24, 2026: 1 hour
 
 == Process ==
 ; What sort of data is it? What sort of information does it offer us?
-: The Universal Protein Resource (UniProt) is a comprehensive resource for protein sequence and annotation data. The UniProt resources contains several databases: the UniProt Knowledgebase (UniProtKB), the UniProt Reference Clusters (UniRef), and the UniProt Archive (UniParc)<sup>1</sup>.
+: The Universal Protein Resource (UniProt) is a comprehensive resource for protein sequence and annotation data, derived and maintained through a collaboration among the European Bioinformatics Institute, the SIB Swiss Institute of Bioinformatics, and the Protein Information Resource. The UniProt resource consists of several databases: the UniProt Knowledgebase (UniProtKB), the UniProt Reference Clusters (UniRef), and the UniProt Archive (UniParc). These databases provide the following types of information, respectively<sup>1</sup>:
+:* protein function annotations
+:* clustered sets of sequences from UniProt Knowledge and selected UniParc records
+:* world-wide publicly available protein sequences
 
 ; When and where was it published? Was it published?
 : UniProt has published multiple times over the years, from 1997 to 2025. The most recent publication was in 2025 in the Nucleic Acids Research journal<sup>2</sup>.
@@ -27,7 +30,16 @@ February 24, 2026: 1 hour
 : File formats include FASTA, tab-delimited text, XML, GFF, and List, depending on the type of annotation data.
 
 ; What identifiers are associated with these annotations?
-: Identifiers vary depending on which type of dataset it is a part of.
+: Identifiers vary depending on which type of dataset it is a part of. Annotation identifiers include, but are not limited to:
+:* Protein and gene names
+:* Function
+:* Enzyme-specific information such as catalytic activity, cofactors and catalytic residues
+:* Subcellular location
+:* Protein-protein interactions
+:* Pattern of expression
+:* Locations and roles of significant domains and sites
+:* Ion-, substrate- and cofactor-binding sites
+:* Protein variant forms produced by natural genetic variation, RNA editing, alternative splicing, proteolytic processing, and post-translational modification
 
 == References ==
 # UniProt. UniProt https://www.uniprot.org (2025).
