@@ -10,24 +10,27 @@ February 24, 2026: 1 hour
 
 == Process ==
 ; What sort of data is it? What sort of information does it offer us?
-: The Universal Protein Resource (UniProt) is a comprehensive resource for protein sequence and annotation data. The UniProt resources contains several databases: the UniProt Knowledgebase (UniProtKB), the UniProt Reference Clusters (UniRef), and the UniProt Archive (UniParc).
+: The Universal Protein Resource (UniProt) is a comprehensive resource for protein sequence and annotation data. The UniProt resources contains several databases: the UniProt Knowledgebase (UniProtKB), the UniProt Reference Clusters (UniRef), and the UniProt Archive (UniParc)<sup>1</sup>.
 
 ; When and where was it published? Was it published?
-: UniProt has published multiple times over the years, from 1997 to 2025. The most recent publication was in the Nucleic Acids Research journal:
-:: The UniProt Consortium. UniProt: the Universal Protein Knowledgebase in 2025. ''Nucleic Acids Res'' 53, D609–D617 (2025).
+: UniProt has published multiple times over the years, from 1997 to 2025. The most recent publication was in 2025 in the Nucleic Acids Research journal<sup>2</sup>.
 : [https://www.uniprot.org/help/publications This page] lists all additional associated publications.
 
 ; Is this annotation set updated regularly or is it a static source?
-: UniProt is not a static source. UniProt releases are published every 2-3 months, and the databases are synchronized with other related databases approximately every 8 weeks.
+: UniProt is not a static source. UniProt releases are published every 2-3 months, and the databases are synchronized with other related databases approximately every 8 weeks<sup>1</sup>.
 
 ; Where can I find this data? (link to the download web address or ftp site or publication where it can be found)
 : The original datasets can be found at the overall ftp site ([https://ftp.uniprot.org/pub/databases/uniprot/]) or [https://www.uniprot.org/help/downloads], where additional file formats and direct ftp site index links are provided.
+: The data can also be downloaded directly from the download button on each search results entry.
 
 ; How is the data formatted and released? Does it exist in some sort of standard file format?
-: File formats include FASTA, tab-delimited text, XML, GFF, and List, depending on the type of annotation data
+: File formats include FASTA, tab-delimited text, XML, GFF, and List, depending on the type of annotation data.
 
 ; What identifiers are associated with these annotations?
+: Identifiers vary depending on which type of dataset it is a part of.
 
 == Conclusions and Outlook == 
 
 == References ==
+# UniProt. UniProt https://www.uniprot.org (2025).
+# The UniProt Consortium. UniProt: the Universal Protein Knowledgebase in 2025. ''Nucleic Acids Res'' 53, D609–D617 (2025).
