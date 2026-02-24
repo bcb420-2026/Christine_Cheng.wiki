@@ -29,8 +29,6 @@ February 24, 2026: 1 hour
 ; What identifiers are associated with these annotations?
 : Identifiers vary depending on which type of dataset it is a part of.
 
-== Conclusions and Outlook == 
-
 == References ==
 # UniProt. UniProt https://www.uniprot.org (2025).
 # The UniProt Consortium. UniProt: the Universal Protein Knowledgebase in 2025. ''Nucleic Acids Res'' 53, D609–D617 (2025).
