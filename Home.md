@@ -22,7 +22,7 @@ Welcome to Christine Cheng's wiki!
 
 [Entry 8 - GSEA Tutorials](https://github.com/bcb420-2026/Christine_Cheng/wiki/)
 
-[Entry 9 - Cytoscape Tutorials](https://github.com/bcb420-2026/Christine_Cheng/wiki/)
+[Entry 9 - Cytoscape Tutorials](url)
 
 [Entry 10 - Enrichment Map Tutorials](https://github.com/bcb420-2026/Christine_Cheng/wiki/)
 
