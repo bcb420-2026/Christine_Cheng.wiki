@@ -26,4 +26,4 @@ Welcome to Christine Cheng's wiki!
 
 [Entry 10 - Enrichment Map Tutorials](url)
 
-[Entry 11 - Assignment 2](Assignment-2)
+[Entry 11 - Assignment 2](assignment-2)
