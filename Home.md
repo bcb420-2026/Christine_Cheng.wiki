@@ -15,3 +15,5 @@ Welcome to Christine Cheng's wiki!
 [Entry 4 - Dataset Selection (2.3)](https://github.com/bcb420-2026/Christine_Cheng/wiki/Entry-4-%E2%80%90-Dataset-Selection-(2.3))
 
 [Entry 5 - Assignment 1](https://github.com/bcb420-2026/Christine_Cheng/wiki/Entry-5-%E2%80%90-Assignment-1)
+
+[Entry 6 - Annotation Resources Homework Assignment](https://github.com/bcb420-2026/Christine_Cheng/wiki/Entry-6-%E2%80%90-Annotation-Resources-Homework-Assignment)
