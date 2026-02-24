@@ -136,3 +136,18 @@ writeLines(mySIF, OUT)
 {{CC-BY}}
 
 <!-- END -->
+
+<!-- my own template -->
+= MY Journal Template =
+
+__TOC__
+
+== Objective ==
+
+== Duration ==
+
+== Process ==
+
+== Conclusions and Outlook == 
+
+== References ==
