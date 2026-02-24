@@ -6,21 +6,21 @@ __TOC__
 Homework Assignment: Explore and evaluate a gene annotation dataset [https://www.uniprot.org/ UniProt]
 
 == Duration ==
-February 24, 2026: 1 hour
+February 24<sup>th</sup>, 2026: 1 hour (estimated & actual)
 
 == Process ==
 ; What sort of data is it? What sort of information does it offer us?
 : The Universal Protein Resource (UniProt) is a comprehensive resource for protein sequence and annotation data, derived and maintained through a collaboration among the European Bioinformatics Institute, the SIB Swiss Institute of Bioinformatics, and the Protein Information Resource. The UniProt resource consists of several databases: the UniProt Knowledgebase (UniProtKB), the UniProt Reference Clusters (UniRef), and the UniProt Archive (UniParc). These databases provide the following types of information, respectively<sup>1</sup>:
 :* protein function annotations
-:* clustered sets of sequences from UniProt Knowledge and selected UniParc records
-:* world-wide publicly available protein sequences
+:* clustered sets of sequences from UniProt Knowledge and selected UniParc records, aiming to obtain complete coverage of sequences
+:* archive of new, revised, and obsolete sequences, allowing for permanent cross-referencing of sequence changes across all source databases; worldwide publicly available protein sequences
 
 ; When and where was it published? Was it published?
 : UniProt has published multiple times over the years, from 1997 to 2025. The most recent publication was in 2025 in the Nucleic Acids Research journal<sup>2</sup>.
 : [https://www.uniprot.org/help/publications This page] lists all additional associated publications.
 
 ; Is this annotation set updated regularly or is it a static source?
-: UniProt is not a static source. UniProt releases are published every 2-3 months, and the databases are synchronized with other related databases approximately every 8 weeks<sup>1</sup>.
+: UniProt is not a static source. UniProt releases are published every 2-3 months, and the databases are synchronized with related source databases approximately every 8 weeks<sup>1</sup>.
 
 ; Where can I find this data? (link to the download web address or ftp site or publication where it can be found)
 : The original datasets can be found at the overall ftp site ([https://ftp.uniprot.org/pub/databases/uniprot/]) or [https://www.uniprot.org/help/downloads], where additional file formats and direct ftp site index links are provided.
@@ -39,7 +39,9 @@ February 24, 2026: 1 hour
 :* Pattern of expression
 :* Locations and roles of significant domains and sites
 :* Ion-, substrate- and cofactor-binding sites
+:* Taxonomic data
 :* Protein variant forms produced by natural genetic variation, RNA editing, alternative splicing, proteolytic processing, and post-translational modification
+:* Biological ontologies, classifications and cross-references
 
 == References ==
 # UniProt. UniProt https://www.uniprot.org (2025).
