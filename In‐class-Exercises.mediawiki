@@ -1,8 +1,14 @@
 __TOC__
 
-=RMarkdown Tutorial (1.27.26)=
+= RMarkdown Tutorial (1.27.26) =
 
-=ID Mapping (1.27.26)=
+= ID Mapping (1.27.26) =
 
-=Normalization (2.3.26)=
+= Normalization (2.3.26) =
+
+= Differential Expression Analysis (2.3.26) =
+
+= G:Profiler (2.10.26) =
+
+= GSEA (2.24.26) =
 
