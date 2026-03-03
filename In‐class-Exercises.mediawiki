@@ -15,6 +15,9 @@ __TOC__
 
 == Process ==
 '''g:Profiler (web) version''': e113_eg59_p19_6be52918
+;Parameters:
+: Data sources : Reactome, Go biologoical process, and Wiki pathways
+: Multiple hypothesis testing - Benjamini hochberg
 
 ;What is the top term returned in each data source?
 : from GO:BP, "immune system process"; from REAC, "Immune System"; from WP, and "TYROBP causal network in microglia".
