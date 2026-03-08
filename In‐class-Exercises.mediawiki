@@ -40,8 +40,26 @@ __TOC__
 == Objective ==
 
 == Duration ==
-
+* GSEA command in R took ~15-20 mins to run:
+```
+openjdk version "21.0.9" 2025-10-21
+OpenJDK Runtime Environment (build 21.0.9+10-Ubuntu-124.04)
+OpenJDK 64-Bit Server VM (build 21.0.9+10-Ubuntu-124.04, mixed mode, sharing)
+```
 == Process ==
+;GSEA set-up in R:
+* need to download the [https://www.gsea-msigdb.org/gsea/downloads.jsp GSEA v4.4.0 for the command line] version (not Windows program) to be able to access .sh file for the GSEA jar parameter. 
+* R had trouble accessing the GSEA jar file (<code>sh: 1: C:/Users/chris/Downloads/BCB420H1-S/GSEA/GSEA_4.4.0/gsea-cli.sh: not found Warning in system(command) : error in running command</code>) → fixed by using relative path instead: <code>./GSEA_4.4.0/gsea-cli.sh</code>
+* When running the GSEA command block, there were issues accessing and downloading the Baderlab geneset:
+```
+openjdk version "21.0.9" 2025-10-21
+OpenJDK Runtime Environment (build 21.0.9+10-Ubuntu-124.04)
+OpenJDK 64-Bit Server VM (build 21.0.9+10-Ubuntu-124.04, mixed mode, sharing)
+java.io.IOException: Failed to select a proxy
+# + many more lines
+```
+:* → instead downloaded a local copy of the .gmt file prior to running the GSEA command, and just accessed that copy during GSEA run
+
 ;Parameters:
 : mesenchymal vs immuno rank file from ([https://github.com/bcb420-2020/Student_Wiki/blob/master/MesenvsImmuno_RNASeq_ranks.rnk .rnk file])
 : genesets from the baderlab geneset collection from September 1, 2025 containing GO biological process, no IEA and pathways: [https://download.baderlab.org/EM_Genesets/September_01_2025/Human/symbol/Human_GOBP_AllPathways_noPFOCR_no_GO_iea_September_01_2025_symbol.gmt Human_GOBP_AllPathways_noPFOCR_no_GO_iea_September_01_2025_symbol.gmt]
