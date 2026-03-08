@@ -65,9 +65,9 @@ java.io.IOException: Failed to select a proxy
 ;Parameters:
 : mesenchymal vs immuno rank file from ([https://github.com/bcb420-2020/Student_Wiki/blob/master/MesenvsImmuno_RNASeq_ranks.rnk .rnk file])
 : genesets from the baderlab geneset collection from September 1, 2025 containing GO biological process, no IEA and pathways: [https://download.baderlab.org/EM_Genesets/September_01_2025/Human/symbol/Human_GOBP_AllPathways_noPFOCR_no_GO_iea_September_01_2025_symbol.gmt Human_GOBP_AllPathways_noPFOCR_no_GO_iea_September_01_2025_symbol.gmt]
-: maximum geneset size of 200
-: minimum geneset size of 15
-: gene set permutation
+: maximum geneset size of 200: <code>-set_max 200</code>
+: minimum geneset size of 15: <code>-set_min 15</code>
+: gene set permutation: <code>-nperm 1000</code>
 
 == Conclusions and Outlook == 
 ;Explain the reasons for using each of the above parameters.
