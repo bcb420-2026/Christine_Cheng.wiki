@@ -20,6 +20,11 @@ Given the ranked gene data that was created in Assignment 1, perform thresholded
 |}
 
 == Process ==
+=== Thresholded over-representation analysis ===
+
+=== Non-thresholded Geneset Enrichment Analysis ===
+
+=== GSEA visualization in Cytoscape ===
 
 == Conclusions and Outlook == 
 
