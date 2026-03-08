@@ -18,12 +18,8 @@ Welcome to Christine Cheng's wiki!
 
 [Entry 6 - Annotation Resources Homework Assignment](https://github.com/bcb420-2026/Christine_Cheng/wiki/Annotation-Resources-Homework-Assignment)
 
-[Entry 7 - G:Profiler Tutorials](url)
+[Entry 7 - Cytoscape Tutorials](url)
 
-[Entry 8 - GSEA Tutorials](url)
+[Entry 8 - Enrichment Map Tutorials](url)
 
-[Entry 9 - Cytoscape Tutorials](url)
-
-[Entry 10 - Enrichment Map Tutorials](url)
-
-[Entry 11 - Assignment 2](https://github.com/bcb420-2026/Christine_Cheng/wiki/Assignment-2)
+[Entry 9 - Assignment 2](https://github.com/bcb420-2026/Christine_Cheng/wiki/Assignment-2)
