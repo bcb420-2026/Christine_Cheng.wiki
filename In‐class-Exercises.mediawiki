@@ -19,6 +19,7 @@ __TOC__
 : Data sources : Reactome, Go biologoical process, and Wiki pathways
 : Multiple hypothesis testing - Benjamini hochberg
 
+== Conclusions and Outlook == 
 ;What is the top term returned in each data source?
 : from GO:BP, "immune system process"; from REAC, "Immune System"; from WP, and "TYROBP causal network in microglia".
 
@@ -35,11 +36,6 @@ __TOC__
 
 ;Bonus: The top gene returned for this comparison is TFEC (ensembl gene id:ENSG00000105967). Is it found annotated in any of the pathways returned by g:profiler for our query? What terms is it associated with in g:profiler?
 
-== Conclusions and Outlook == 
-
-== References ==
-
-
 = GSEA (2.24.26) =
 == Objective ==
 
@@ -47,18 +43,20 @@ __TOC__
 
 == Process ==
 ;Parameters:
-: mesenchymal vs immuno rank file
-: genesets from the baderlab geneset collection from September 1, 2025 containing GO biological process, no IEA and pathways.
+: mesenchymal vs immuno rank file from ([https://github.com/bcb420-2020/Student_Wiki/blob/master/MesenvsImmuno_RNASeq_ranks.rnk .rnk file])
+: genesets from the baderlab geneset collection from September 1, 2025 containing GO biological process, no IEA and pathways: [https://download.baderlab.org/EM_Genesets/September_01_2025/Human/symbol/Human_GOBP_AllPathways_noPFOCR_no_GO_iea_September_01_2025_symbol.gmt Human_GOBP_AllPathways_noPFOCR_no_GO_iea_September_01_2025_symbol.gmt]
 : maximum geneset size of 200
 : minimum geneset size of 15
 : gene set permutation
 
+== Conclusions and Outlook == 
 ;Explain the reasons for using each of the above parameters.
-;What is the top gene set returned for the Mesenchymal sub type? What is the top gene set returned for the Immunoreactive subtype? For each of the genesets answer the below questions:
+:
+;What is the top gene set returned for the Mesenchymal sub type? What is the top gene set returned for the Immunoreactive subtype? 
+:
+;For each of the genesets answer the below questions:
 :;What is its pvalue, ES, NES and FDR associated with it?
 :;How many genes in its leading edge?
 :;What is the top gene associated with this geneset?
-
-== Conclusions and Outlook == 
 
 == References ==
