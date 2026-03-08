@@ -40,6 +40,8 @@ __TOC__
 == Objective ==
 
 == Duration ==
+* Predicted: 1hr
+* Actual: 2hr (because of troubleshooting)
 * GSEA command in R took ~15-20 mins to run:
 ```
 openjdk version "21.0.9" 2025-10-21
