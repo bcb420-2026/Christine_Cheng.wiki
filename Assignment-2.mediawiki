@@ -26,6 +26,31 @@ Given the ranked gene data that was created in Assignment 1, perform thresholded
 === Thresholded over-representation analysis ===
 
 === Non-thresholded Geneset Enrichment Analysis ===
+;GSEA parameters:
+```
+producer_class	xtools.gsea.GseaPreranked
+producer_timestamp	1773116125591
+param	rpt_label	miR155_vs_NegCtrl
+param	rnd_seed	12345
+param	set_min	15
+param	zip_report	false
+param	create_svgs	false
+param	scoring_scheme	weighted
+param	norm	meandiv
+param	out	/home/rstudio/projects/Christine_Cheng/./A2_files
+param	mode	Max_probe
+param	include_only_symbols	true
+param	help	false
+param	set_max	200
+param	gmx	./A2_files/Human_GOBP_AllPathways_noPFOCR_no_GO_iea_September_01_2025_symbol.gmt
+param	make_sets	true
+param	plot_top_x	20
+param	gui	false
+param	nperm	1000
+param	collapse	No_Collapse
+
+file	./A2_files/miR155_vs_NegCtrl.GseaPreranked.1773116125591/index.html
+```
 
 === GSEA visualization in Cytoscape ===
 
