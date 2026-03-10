@@ -20,6 +20,9 @@ Given the ranked gene data that was created in Assignment 1, perform thresholded
 |}
 
 == Process ==
+;Retrieving significant genes from assignment #1:
+: Instead of linking a child Rmarkdown into assignment #2, I just exported the significant genes as an RDS object for modularity (since the rest of the analysis wasn't directly needed for assignment #2).
+
 === Thresholded over-representation analysis ===
 
 === Non-thresholded Geneset Enrichment Analysis ===
